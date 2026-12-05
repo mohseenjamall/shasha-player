@@ -130,6 +130,15 @@ const description =
       .catch(() => {});
   }
 
+  // A link straight to a chapter (…/#get-it) is followed before the web fonts load; they make the text
+  // above taller and the visitor ends up in the previous chapter. Jump again once the page has settled.
+  if (location.hash.length > 1) {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const go = () => document.fonts.ready.then(() => target?.scrollIntoView({ block: 'start' }));
+    if (document.readyState === 'complete') go();
+    else addEventListener('load', go, { once: true });
+  }
+
   // Sections rise into view once, a few pixels; skipped entirely when reduced motion is asked for (CSS).
   const io = new IntersectionObserver(
     (entries) => {
