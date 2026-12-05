@@ -8,11 +8,11 @@ const repo = 'https://github.com/mohseenjamall/shasha-player';
 
 <section class="hero">
   <div class="container hero-copy">
-    <div class="hero-head">
+    <div class="hero-head" data-reveal>
       <p class="chapter-label hero-label"><b>0:00</b> Shasha <span lang="ar" class="ar">شاشة</span> means screen</p>
       <h1>A media player that stays out of the picture</h1>
     </div>
-    <div class="hero-side">
+    <div class="hero-side" data-reveal>
     <p class="lede">
       Shasha opens your video and music with the computer's own hardware decoding, sizes its window to the film,
       and keeps every control one key away. Free and open source, for Windows, macOS and Linux.
@@ -101,6 +101,7 @@ const repo = 'https://github.com/mohseenjamall/shasha-player';
   }
 
   .window {
+    position: relative;
     overflow: hidden;
     border: 1px solid var(--line-strong);
     border-radius: var(--r-window);
@@ -114,6 +115,26 @@ const repo = 'https://github.com/mohseenjamall/shasha-player';
     justify-content: center;
     height: 36px;
     border-bottom: 1px solid var(--line);
+  }
+
+  /* The screen warms up like a projector lamp when the page opens. */
+  .window::after {
+    content: '';
+    position: absolute;
+    inset: 36px 0 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .window::after {
+      transition: opacity 1200ms cubic-bezier(0.4, 0, 0.2, 1) 350ms;
+    }
+
+    :global(html.js) .hero-shot:not(.is-in) .window::after {
+      opacity: 1;
+    }
   }
 
   .hero-shot figcaption {

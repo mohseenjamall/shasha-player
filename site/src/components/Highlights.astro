@@ -57,7 +57,7 @@ import idle from '../assets/idle.png';
           <div class="seek-fill"></div>
           <div class="seek-mark seek-a"></div>
           <div class="seek-mark seek-b"></div>
-          <div class="seek-thumb"></div>
+          <div class="seek-run"><div class="seek-thumb"></div></div>
         </div>
         <div class="seek-scale meta"><span>0:00</span><span class="at-a">A</span><span class="at-b">B</span><span class="at-end">3:05</span></div>
       </div>
@@ -241,10 +241,17 @@ import idle from '../assets/idle.png';
 
   .seek-fill {
     position: absolute;
-    inset: 0 auto 0 0;
-    width: 45.4%; /* 1:24 of 3:05 */
+    inset: 0;
     border-radius: 3px;
     background: var(--accent);
+    transform: scaleX(0.454); /* 1:24 of 3:05 */
+    transform-origin: left center;
+  }
+
+  /* Carries the thumb, so it can travel with the fill using a transform (no layout animation). */
+  .seek-run {
+    position: absolute;
+    inset: 0;
   }
 
   .seek-ab {
@@ -280,6 +287,63 @@ import idle from '../assets/idle.png';
     border-radius: 50%;
     background: var(--accent);
     transform: translate(-50%, -50%);
+  }
+
+  /* Motion that shows the feature, once, when its row scrolls in. */
+  @media (prefers-reduced-motion: no-preference) {
+    /* The seek bar plays to 1:24, then A and B drop onto it and the repeat band appears. */
+    :global(html.js) .seek-fill,
+    :global(html.js) .seek-run {
+      transition: transform 1400ms cubic-bezier(0.45, 0, 0.2, 1) 300ms;
+    }
+
+    :global(html.js) .row:not(.is-in) .seek-fill {
+      transform: scaleX(0);
+    }
+
+    :global(html.js) .row:not(.is-in) .seek-run {
+      transform: translateX(-45.4%);
+    }
+
+    :global(html.js) .seek-mark {
+      transition: transform 360ms var(--ease) 1700ms, opacity 360ms var(--ease) 1700ms;
+    }
+
+    :global(html.js) .seek-b {
+      transition-delay: 1880ms;
+    }
+
+    :global(html.js) .row:not(.is-in) .seek-mark {
+      transform: scaleY(0);
+      opacity: 0;
+    }
+
+    :global(html.js) .seek-ab {
+      transition: opacity 500ms var(--ease) 2050ms;
+    }
+
+    :global(html.js) .row:not(.is-in) .seek-ab {
+      opacity: 0;
+    }
+
+    /* The 4K window starts too big for the screen and settles at the 80% limit. */
+    :global(html.js) .fit-big {
+      transition: transform 1000ms var(--ease) 500ms, border-color 400ms var(--ease) 1300ms;
+    }
+
+    :global(html.js) .row:not(.is-in) .fit-big {
+      transform: scale(1.4);
+      border-color: rgb(225 225 230 / 0.3);
+    }
+
+    :global(html.js) .fit-small {
+      transition: transform 600ms var(--ease) 300ms, opacity 600ms var(--ease) 300ms;
+    }
+
+    :global(html.js) .row:not(.is-in) .fit-small {
+      transform: scale(0.6);
+      opacity: 0;
+    }
   }
 
   .shot {

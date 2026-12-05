@@ -41,8 +41,8 @@ const rows = [
           </tr>
         </thead>
         <tbody>
-          {rows.map((r) => (
-            <tr class={r.gap ? 'is-gap' : undefined}>
+          {rows.map((r, i) => (
+            <tr class={r.gap ? 'is-gap' : undefined} style={`--i:${i}`}>
               <th scope="row">{r.what}</th>
               <td>{r.shasha}</td>
               <td>{r.mpc}</td>
@@ -109,6 +109,19 @@ const rows = [
 
   .note {
     margin-top: 16px;
+  }
+
+  /* Rows file in one after another, like a list being checked off. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) tbody tr {
+      transition: opacity 420ms var(--ease), transform 420ms var(--ease);
+      transition-delay: calc(var(--i) * 45ms + 200ms);
+    }
+
+    :global(html.js) .table-wrap:not(.is-in) tbody tr {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
   }
 
   .visually-hidden {

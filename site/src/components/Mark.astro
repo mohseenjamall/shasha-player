@@ -24,7 +24,7 @@ const viewH = reflection ? 1.4 : 1.04;
     const fill = `rgb(${Math.round(255 * s)} ${Math.round(168 * s)} ${Math.round(62 * s * 0.9)})`;
     return (
       <g>
-        <rect x={x} y={base - h} width={bw} height={h} rx="0.025" fill={fill} />
+        <rect class="bar" style={`--i:${i}`} x={x} y={base - h} width={bw} height={h} rx="0.025" fill={fill} />
         {reflection && <rect x={x} y={base + 0.03} width={bw} height={h * 0.35} rx="0.025" fill={fill} opacity="0.12" />}
       </g>
     );
@@ -35,5 +35,37 @@ const viewH = reflection ? 1.4 : 1.04;
   .mark {
     display: block;
     flex: none;
+  }
+
+  /* The bars rise once when the page opens, and play like the app's start screen does
+     while sound plays, but only while you point at the logo. */
+  @media (prefers-reduced-motion: no-preference) {
+    .bar {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: bar-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--i) * 60ms + 100ms);
+    }
+
+    :global(a:hover) > .mark .bar,
+    :global(.footer-brand:hover) .mark .bar {
+      animation: bar-play 520ms ease-in-out infinite alternate;
+      animation-delay: calc(var(--i) * -130ms);
+    }
+  }
+
+  @keyframes bar-rise {
+    from {
+      transform: scaleY(0.08);
+    }
+  }
+
+  @keyframes bar-play {
+    from {
+      transform: scaleY(1);
+    }
+    to {
+      transform: scaleY(0.55);
+    }
   }
 </style>

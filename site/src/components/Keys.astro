@@ -58,9 +58,9 @@ const groups = [
         <div class="key-group" data-reveal>
           <h3 class="meta">{g.name}</h3>
           <dl>
-            {g.keys.map(([combo, what]) => (
+            {g.keys.map(([combo, what], row) => (
               <div class="key-row">
-                <dt>{combo.map((k, i) => <>{i > 0 && <span class="plus" aria-hidden="true">+</span>}<kbd>{k}</kbd></>)}</dt>
+                <dt>{combo.map((k, i) => <>{i > 0 && <span class="plus" aria-hidden="true">+</span>}<kbd style={`--k:${row}`}>{k}</kbd></>)}</dt>
                 <dd>{what}</dd>
               </div>
             ))}
@@ -125,5 +125,21 @@ const groups = [
   .plus {
     color: var(--ink-3);
     font-size: var(--fs-meta);
+  }
+
+  /* Each card's keys are pressed once, top to bottom, as if someone ran through the list. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .key-group.is-in kbd {
+      animation: key-press 280ms var(--ease) both;
+      animation-delay: calc(var(--k) * 110ms + 350ms);
+    }
+  }
+
+  @keyframes key-press {
+    45% {
+      transform: translateY(2px);
+      background: var(--hover);
+      border-color: rgb(255 168 62 / 0.6);
+    }
   }
 </style>
