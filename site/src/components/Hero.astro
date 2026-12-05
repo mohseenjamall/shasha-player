@@ -8,8 +8,11 @@ const repo = 'https://github.com/mohseenjamall/shasha-player';
 
 <section class="hero">
   <div class="container hero-copy">
-    <p class="chapter-label hero-label"><b>0:00</b> Shasha <span lang="ar" class="ar">شاشة</span> means screen</p>
-    <h1>A media player that stays out of the picture</h1>
+    <div class="hero-head">
+      <p class="chapter-label hero-label"><b>0:00</b> Shasha <span lang="ar" class="ar">شاشة</span> means screen</p>
+      <h1>A media player that stays out of the picture</h1>
+    </div>
+    <div class="hero-side">
     <p class="lede">
       Shasha opens your video and music with the computer's own hardware decoding, sizes its window to the film,
       and keeps every control one key away. Free and open source, for Windows, macOS and Linux.
@@ -19,6 +22,7 @@ const repo = 'https://github.com/mohseenjamall/shasha-player';
       <a class="btn btn-secondary" href={repo}>Source on GitHub</a>
     </div>
     <p class="meta hero-meta">Version <span data-ver>1.0.0</span> · MIT license · built in Rust</p>
+    </div>
   </div>
 
   <figure class="container hero-shot" data-reveal>
@@ -41,11 +45,21 @@ const repo = 'https://github.com/mohseenjamall/shasha-player';
 
 <style>
   .hero {
-    padding-top: clamp(64px, 9vw, 112px);
+    padding-top: clamp(48px, 6vw, 80px);
     overflow: hidden;
   }
 
+  /* Headline on the left, the promise and the two actions on the right, so the
+     app window below starts inside the first screen. */
   .hero-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 32px clamp(32px, 5vw, 64px);
+    align-items: end;
+  }
+
+  .hero-head,
+  .hero-side {
     display: grid;
     gap: 24px;
     justify-items: start;
@@ -55,6 +69,12 @@ const repo = 'https://github.com/mohseenjamall/shasha-player';
     margin-bottom: 0;
   }
 
+  @media (max-width: 900px) {
+    .hero-copy {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .ar {
     color: var(--ink-2);
     font-family: var(--font-ar);
@@ -62,22 +82,21 @@ const repo = 'https://github.com/mohseenjamall/shasha-player';
   }
 
   h1 {
-    max-width: 14ch;
+    max-width: 13ch;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 8px;
   }
 
   .hero-meta {
-    margin-top: -4px;
+    margin-top: -8px;
   }
 
   .hero-shot {
-    margin-top: clamp(48px, 7vw, 80px);
+    margin-top: clamp(40px, 5vw, 64px);
     margin-bottom: 0;
   }
 
