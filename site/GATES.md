@@ -7,22 +7,22 @@ Scope: the app is pushed to GitHub, builds for Windows, macOS and Linux on every
 - [x] G1: the site's download logic picks the right file per system and counts downloads correctly
   CHECK: npm test
   EXPECT: /ℹ pass 4\s+ℹ fail 0/
-  EVIDENCE: automatic-evidence=v1; definition-sha256=931bcf61cb380d8fa081ab12329bcc574df34d76527dde98bd228cf5eba638f4; exit=0; EXPECT=matched; output-sha256=95e34fddc9e2e3a91c1eede358d6fa6bbc77df1c40e8ec02b88e034340266a25; output-bytes=389; shell=C:\WINDOWS\system32\cmd.exe; cwd=F:\Craft_Apps\mpc-hc64\app\site; path=be63f97dd6fd/76 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=931bcf61cb380d8fa081ab12329bcc574df34d76527dde98bd228cf5eba638f4; exit=0; EXPECT=matched; output-sha256=589796526a06469382155b488b0ff3e43106b4616907fcb93a61ff79066b5525; output-bytes=390; shell=C:\WINDOWS\system32\cmd.exe; cwd=F:\Craft_Apps\mpc-hc64\app\site; path=be63f97dd6fd/76 entries
 
 - [x] G2: the site builds into one static page with its screenshots
   CHECK: npm run build
   EXPECT: 1 page(s) built
-  EVIDENCE: automatic-evidence=v1; definition-sha256=4651fda697340d691b120478dbb84afd7cb23bf9213801b54c015816327b7426; exit=0; EXPECT=matched; output-sha256=ea47e9b23b09c25270f25b9f20bed37bf97fca5dfe4c00637d1c93b5899d23dd; output-bytes=1968; shell=C:\WINDOWS\system32\cmd.exe; cwd=F:\Craft_Apps\mpc-hc64\app\site; path=be63f97dd6fd/76 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=4651fda697340d691b120478dbb84afd7cb23bf9213801b54c015816327b7426; exit=0; EXPECT=matched; output-sha256=b2f1c19c5c5131821543d616f59f6cfd289ed718b777b55a5ce2d21ab58fa0d2; output-bytes=1968; shell=C:\WINDOWS\system32\cmd.exe; cwd=F:\Craft_Apps\mpc-hc64\app\site; path=be63f97dd6fd/76 entries
 
 - [x] G3: the Build workflow for the newest pushed commit that changed the app passed on Windows, macOS and Linux
   CHECK: node scripts/check-ci.mjs
   EXPECT: ci ok
-  EVIDENCE: automatic-evidence=v1; definition-sha256=3a282d12b3a3e128ed52e86b7566d7d13bdb92626428fa7f698df3a152484a22; exit=0; EXPECT=matched; output-sha256=ebbe98b6fcf0c866ce447ce5c8746ec3106158ef7ab427c327eaeb3267f0c0bb; output-bytes=40; shell=C:\WINDOWS\system32\cmd.exe; cwd=F:\Craft_Apps\mpc-hc64\app\site; path=be63f97dd6fd/76 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=3a282d12b3a3e128ed52e86b7566d7d13bdb92626428fa7f698df3a152484a22; exit=0; EXPECT=matched; output-sha256=4b42a04abe5ebaa6735ee1beb8878a83b7b59d57f3955ba55b6e6f3e35cf50e2; output-bytes=40; shell=C:\WINDOWS\system32\cmd.exe; cwd=F:\Craft_Apps\mpc-hc64\app\site; path=be63f97dd6fd/76 entries
 
 - [x] G4: the latest release has a non-empty build for each of the three systems
   CHECK: node scripts/check-release.mjs
   EXPECT: release ok
-  EVIDENCE: automatic-evidence=v1; definition-sha256=3f04bd4eadc9bba5e21824292d3d3053a8c3ddc7540c2b60f80b85ff10634920; exit=0; EXPECT=matched; output-sha256=60f997e6017dd69d024d9a2f25156f0c7a837119cb1e60310c0693303d93b6e6; output-bytes=29; shell=C:\WINDOWS\system32\cmd.exe; cwd=F:\Craft_Apps\mpc-hc64\app\site; path=be63f97dd6fd/76 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=3f04bd4eadc9bba5e21824292d3d3053a8c3ddc7540c2b60f80b85ff10634920; exit=0; EXPECT=matched; output-sha256=4b31035c0e2e64de60fc17ef8b2658f7fdf3dc94b2b2fc09f36b2c9e0c430640; output-bytes=29; shell=C:\WINDOWS\system32\cmd.exe; cwd=F:\Craft_Apps\mpc-hc64\app\site; path=be63f97dd6fd/76 entries
 
 - [x] G5: the website is live on GitHub Pages and its stylesheet, screenshots and icon load
   CHECK: node scripts/check-live.mjs
