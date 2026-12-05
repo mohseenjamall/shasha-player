@@ -1,0 +1,122 @@
+---
+// Every MPC-HC row comes from its own menus and settings (read from mpc-hc64.exe, see MECHANICS.md);
+// every Shasha row from Shasha's code. Missing features are listed, not hidden.
+const rows = [
+  { what: 'Windows', shasha: 'Yes', mpc: 'Yes' },
+  { what: 'macOS and Linux', shasha: 'Yes, through GStreamer', mpc: 'No' },
+  { what: 'Hardware decoding', shasha: 'Media Foundation, GStreamer', mpc: 'DXVA' },
+  { what: 'Jumps of 1, 5 and 20 seconds', shasha: 'Yes', mpc: 'Yes, same defaults' },
+  { what: 'Faster and slower', shasha: '×2 and ÷2, down to 1/16×', mpc: 'Same rule' },
+  { what: 'Volume steps', shasha: '5%, snapping to the step', mpc: 'Same rule' },
+  { what: 'A-B repeat', shasha: 'Yes', mpc: 'Yes' },
+  { what: 'Window sized to the video', shasha: 'Yes, up to 80% of the screen', mpc: 'Yes' },
+  { what: 'Resume, recent files, favorites', shasha: 'Yes', mpc: 'Yes' },
+  { what: 'Save the picture on screen', shasha: 'PNG', mpc: 'Yes' },
+  { what: 'Subtitles', shasha: 'Coming', mpc: 'Yes', gap: true },
+  { what: 'Playlist panel', shasha: 'Coming', mpc: 'Yes', gap: true },
+  { what: 'Choosing the audio track', shasha: 'Coming', mpc: 'Yes', gap: true },
+  { what: 'Aspect ratio and zoom', shasha: 'Coming', mpc: 'Yes', gap: true },
+  { what: 'Filters and DVD menus', shasha: 'Not planned', mpc: 'Yes', gap: true },
+];
+---
+
+<section class="chapter" id="compare">
+  <div class="container">
+    <p class="chapter-label"><b>Chapter 2</b> Compare</p>
+    <div class="chapter-head">
+      <h2 data-reveal>Built on MPC-HC's habits, for three systems</h2>
+      <p class="lede" data-reveal>
+        Shasha keeps the playback rules people know from MPC-HC on Windows: the same jumps, speed steps and volume steps.
+        It is younger, so some of MPC-HC's tools are not here yet.
+      </p>
+    </div>
+
+    <div class="table-wrap" data-reveal>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Feature</span></th>
+            <th scope="col">Shasha</th>
+            <th scope="col">MPC-HC</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr class={r.gap ? 'is-gap' : undefined}>
+              <th scope="row">{r.what}</th>
+              <td>{r.shasha}</td>
+              <td>{r.mpc}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="meta note">MPC-HC column from its own menus and settings, version installed on Windows. "Coming" means planned, not finished.</p>
+  </div>
+</section>
+
+<style>
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    background: var(--surface);
+  }
+
+  table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: var(--fs-small);
+  }
+
+  th,
+  td {
+    padding: 12px 20px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  thead th {
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 400;
+  }
+
+  thead th:nth-child(2) {
+    color: var(--accent);
+  }
+
+  tbody th {
+    width: 40%;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  td {
+    color: var(--ink-2);
+  }
+
+  .is-gap td:nth-child(2) {
+    color: var(--ink-3);
+  }
+
+  .note {
+    margin-top: 16px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

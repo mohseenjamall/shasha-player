@@ -1,0 +1,39 @@
+---
+// The app's own mark: the amber bars from its start screen (view.rs idle_screen), same heights,
+// with the faint reflection under them. Drawn here instead of copied as an image so it stays sharp.
+const { size = 28, reflection = false, label } = Astro.props;
+const heights = [0.45, 0.62, 0.78, 0.78, 0.5, 1.0, 0.88, 0.66];
+const bw = 0.13, gap = 0.05, base = reflection ? 1.0 : 1.04;
+const width = heights.length * (bw + gap) - gap;
+const shade = (h) => 0.55 + 0.45 * h;
+const viewH = reflection ? 1.4 : 1.04;
+---
+
+<svg
+  class="mark"
+  viewBox={`0 0 ${width} ${viewH}`}
+  width={size * (width / viewH)}
+  height={size}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  {heights.map((h, i) => {
+    const x = i * (bw + gap);
+    const s = shade(h);
+    const fill = `rgb(${Math.round(255 * s)} ${Math.round(168 * s)} ${Math.round(62 * s * 0.9)})`;
+    return (
+      <g>
+        <rect x={x} y={base - h} width={bw} height={h} rx="0.025" fill={fill} />
+        {reflection && <rect x={x} y={base + 0.03} width={bw} height={h * 0.35} rx="0.025" fill={fill} opacity="0.12" />}
+      </g>
+    );
+  })}
+</svg>
+
+<style>
+  .mark {
+    display: block;
+    flex: none;
+  }
+</style>

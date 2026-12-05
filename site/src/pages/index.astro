@@ -1,0 +1,148 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Highlights from '../components/Highlights.astro';
+import Compare from '../components/Compare.astro';
+import Keys from '../components/Keys.astro';
+import GetIt from '../components/GetIt.astro';
+import Footer from '../components/Footer.astro';
+import Timeline from '../components/Timeline.astro';
+
+const title = 'Shasha: a media player that stays out of the picture';
+const description =
+  'Shasha is a free, open source media player for Windows, macOS and Linux. Hardware decoding, a window that fits the film, and every control one key away.';
+---
+
+<Layout {title} {description}>
+  <Hero />
+  <Highlights />
+  <Compare />
+  <Keys />
+  <GetIt />
+  <Footer slot="footer" />
+  <Timeline />
+</Layout>
+
+<script>
+  import { pickAsset } from '../lib/pick-asset.mjs';
+  import { detectPlatform } from '../lib/detect-platform.mjs';
+  import { sumDownloads, formatCount } from '../lib/sum-downloads.mjs';
+
+  // Keeps version numbers and Download buttons in step with the newest GitHub release, so nothing
+  // is edited by hand at release time. The HTML holds the last known values if GitHub can't be reached.
+  const REPO = 'mohseenjamall/shasha-player';
+  const CACHE_KEY = 'shasha-latest-release';
+  const OS_LABEL: Record<string, string> = { windows: 'Windows', mac: 'macOS', linux: 'Linux' };
+
+  const platform = detectPlatform({
+    uaPlatform: (navigator as any).userAgentData?.platform,
+    userAgent: navigator.userAgent,
+    maxTouchPoints: navigator.maxTouchPoints,
+  });
+
+  type Release = { tag: string; url: string; assets: { name: string; url: string }[] };
+
+  const apply = (release: Release) => {
+    const ver = release.tag.replace(/^v/, '');
+    const mine = pickAsset(release.assets, platform);
+    document.querySelectorAll('[data-ver]').forEach((el) => (el.textContent = ver));
+    document.querySelectorAll('[data-release-link]').forEach((a) => a.setAttribute('href', release.url));
+    // Name the system only when the release really has its build; otherwise send people to the release page.
+    document.querySelectorAll('[data-os]').forEach((el) => (el.textContent = mine ? ' for ' + OS_LABEL[platform] : ''));
+    document.querySelectorAll('a[data-download]').forEach((a) => a.setAttribute('href', mine ? mine.url : release.url));
+    document.querySelectorAll('a[data-dl-os]').forEach((a) => {
+      const found = pickAsset(release.assets, a.getAttribute('data-dl-os') ?? '');
+      a.setAttribute('href', found ? found.url : release.url);
+    });
+    const list = document.querySelector('[data-assets]');
+    if (list && release.assets.length) {
+      list.replaceChildren(
+        ...release.assets.map((asset) => {
+          const li = document.createElement('li');
+          const code = document.createElement('code');
+          code.textContent = asset.name;
+          li.appendChild(code);
+          return li;
+        }),
+      );
+    }
+  };
+
+  // Only trust what looks like this repo's own release.
+  const valid = (r: any): r is Release =>
+    r &&
+    typeof r.tag === 'string' &&
+    /^v?\d+\.\d+\.\d+$/.test(r.tag) &&
+    typeof r.url === 'string' &&
+    r.url.startsWith('https://github.com/' + REPO + '/') &&
+    Array.isArray(r.assets) &&
+    r.assets.every((a: any) => a && typeof a.name === 'string' && typeof a.url === 'string' && a.url.startsWith('https://github.com/' + REPO + '/releases/download/'));
+
+  let cached = null;
+  try {
+    cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) ?? 'null');
+  } catch {}
+
+  if (valid(cached)) {
+    apply(cached);
+  } else {
+    fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((data) => {
+        const release = {
+          tag: data.tag_name,
+          url: data.html_url,
+          assets: (data.assets || []).map((a: any) => ({ name: a.name, url: a.browser_download_url })),
+        };
+        if (!valid(release)) return;
+        apply(release);
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify(release));
+        } catch {}
+      })
+      .catch(() => {});
+  }
+
+  // Total downloads, shown under the Download button; stays hidden if GitHub can't be reached or it is 0.
+  // shortcut: counts the first 100 releases only; paginate if the repo ever has more.
+  const COUNT_KEY = 'shasha-downloads';
+  const showCount = (n: number) => {
+    if (!(n > 0)) return;
+    document.querySelectorAll('[data-downloads-n]').forEach((el) => (el.textContent = formatCount(n)));
+    document.querySelectorAll<HTMLElement>('[data-downloads]').forEach((el) => (el.hidden = false));
+  };
+  let cachedCount = 0;
+  try {
+    cachedCount = Number(sessionStorage.getItem(COUNT_KEY) ?? 0);
+  } catch {}
+  if (cachedCount > 0) {
+    showCount(cachedCount);
+  } else {
+    fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=100', { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((data) => {
+        const total = sumDownloads(data);
+        showCount(total);
+        try {
+          if (total > 0) sessionStorage.setItem(COUNT_KEY, String(total));
+        } catch {}
+      })
+      .catch(() => {});
+  }
+
+  // Sections rise into view once, a few pixels; skipped entirely when reduced motion is asked for (CSS).
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      }
+    },
+    { rootMargin: '0px 0px -10% 0px' },
+  );
+  document.querySelectorAll('[data-reveal]').forEach((el, i) => {
+    (el as HTMLElement).style.transitionDelay = `${Math.min(i % 4, 3) * 50}ms`;
+    io.observe(el);
+  });
+</script>

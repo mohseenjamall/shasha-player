@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import playing from '../assets/playing.png';
+
+const releases = 'https://github.com/mohseenjamall/shasha-player/releases/latest';
+const repo = 'https://github.com/mohseenjamall/shasha-player';
+---
+
+<section class="hero">
+  <div class="container hero-copy">
+    <p class="chapter-label hero-label"><b>0:00</b> Shasha <span lang="ar" class="ar">شاشة</span> means screen</p>
+    <h1>A media player that stays out of the picture</h1>
+    <p class="lede">
+      Shasha opens your video and music with the computer's own hardware decoding, sizes its window to the film,
+      and keeps every control one key away. Free and open source, for Windows, macOS and Linux.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href={releases} data-download>Download<span data-os></span></a>
+      <a class="btn btn-secondary" href={repo}>Source on GitHub</a>
+    </div>
+    <p class="meta hero-meta">Version <span data-ver>1.0.0</span> · MIT license · built in Rust</p>
+  </div>
+
+  <figure class="container hero-shot" data-reveal>
+    <div class="window">
+      <div class="window-bar" aria-hidden="true">
+        <span class="meta">dusk-over-the-hills.mp4 — Shasha</span>
+      </div>
+      <Image
+        src={playing}
+        widths={[640, 960, 1280]}
+        sizes="(max-width: 1240px) 100vw, 1200px"
+        alt="Shasha playing a 12-second clip of a sunset over hills. The window is exactly the size of the video, with the menu bar above it and the seek bar and controls below."
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <figcaption class="meta">A 1280 × 720 clip opened in Shasha: the window takes the size of the video, the controls sit underneath</figcaption>
+  </figure>
+</section>
+
+<style>
+  .hero {
+    padding-top: clamp(64px, 9vw, 112px);
+    overflow: hidden;
+  }
+
+  .hero-copy {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+
+  .hero-label {
+    margin-bottom: 0;
+  }
+
+  .ar {
+    color: var(--ink-2);
+    font-family: var(--font-ar);
+    font-size: 0.875rem;
+  }
+
+  h1 {
+    max-width: 14ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .hero-meta {
+    margin-top: -4px;
+  }
+
+  .hero-shot {
+    margin-top: clamp(48px, 7vw, 80px);
+    margin-bottom: 0;
+  }
+
+  .window {
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-window);
+    background: var(--surface);
+    box-shadow: 0 40px 80px -24px rgb(0 0 0 / 0.7);
+  }
+
+  .window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-shot figcaption {
+    margin-top: 16px;
+    text-align: center;
+  }
+</style>

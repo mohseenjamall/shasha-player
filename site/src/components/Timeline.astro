@@ -1,0 +1,151 @@
+---
+// The page plays like a video: a seek bar along the bottom fills as you scroll, with a chapter mark
+// for every section. Marks are links, so they work from the keyboard and without scripts.
+const chapters = [
+  { id: 'top', label: 'Shasha' },
+  { id: 'what-it-does', label: 'Chapter 1 · What it does' },
+  { id: 'compare', label: 'Chapter 2 · Compare' },
+  { id: 'keys', label: 'Chapter 3 · Keys' },
+  { id: 'get-it', label: 'Chapter 4 · Get it' },
+];
+---
+
+<nav class="timeline" aria-label="Chapters of this page">
+  <span class="tl-now meta" data-tl-now>Shasha</span>
+  <div class="tl-track">
+    <div class="tl-fill" data-tl-fill></div>
+    {chapters.map((c, i) => (
+      <a
+        class="tl-tick"
+        href={`#${c.id}`}
+        data-tl-tick={c.id}
+        data-tl-label={c.label}
+        style={`left: ${(i / chapters.length) * 100}%`}
+        aria-label={c.label}
+        title={c.label}
+      ></a>
+    ))}
+  </div>
+</nav>
+
+<script>
+  const fill = document.querySelector<HTMLElement>('[data-tl-fill]');
+  const now = document.querySelector<HTMLElement>('[data-tl-now]');
+  const ticks = [...document.querySelectorAll<HTMLAnchorElement>('[data-tl-tick]')];
+
+  const layout = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    for (const t of ticks) {
+      const el = document.getElementById(t.dataset.tlTick ?? '');
+      const top = el ? el.getBoundingClientRect().top + scrollY : 0;
+      t.style.left = `${Math.min(100, (top / max) * 100)}%`;
+    }
+  };
+
+  const update = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const f = Math.min(1, Math.max(0, scrollY / max));
+    if (fill) fill.style.transform = `scaleX(${f})`;
+    // Current chapter: the last one whose start the viewport has passed.
+    let current = ticks[0];
+    for (const t of ticks) {
+      const el = document.getElementById(t.dataset.tlTick ?? '');
+      if (el && el.getBoundingClientRect().top <= innerHeight * 0.4) current = t;
+    }
+    if (now && current) now.textContent = current.dataset.tlLabel ?? '';
+    for (const t of ticks) t.toggleAttribute('data-passed', t === current || Number.parseFloat(t.style.left) <= f * 100);
+  };
+
+  layout();
+  update();
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', () => {
+    layout();
+    update();
+  });
+  addEventListener('load', () => {
+    layout();
+    update();
+  });
+</script>
+
+<style>
+  .timeline {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: minmax(0, 200px) 1fr;
+    align-items: center;
+    gap: 16px;
+    height: var(--timeline-h);
+    padding-inline: var(--page-x);
+    border-top: 1px solid var(--line);
+    background: rgb(22 22 27 / 0.94);
+    backdrop-filter: blur(8px);
+  }
+
+  .tl-now {
+    overflow: hidden;
+    color: var(--ink-2);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .tl-track {
+    position: relative;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--track);
+  }
+
+  .tl-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  /* A chapter mark: thin like the app's A-B marks, with a larger hit area for pointers. */
+  .tl-tick {
+    position: absolute;
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    transform: translate(-50%, -50%);
+  }
+
+  .tl-tick::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2px;
+    height: 10px;
+    background: var(--ink-3);
+    transform: translate(-50%, -50%);
+    transition: background-color 160ms var(--ease);
+  }
+
+  .tl-tick[data-passed]::before {
+    background: var(--ink);
+  }
+
+  .tl-tick:hover::before {
+    background: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .timeline {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      align-content: center;
+    }
+
+    .tl-now {
+      font-size: 11px;
+    }
+  }
+</style>

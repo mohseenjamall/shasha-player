@@ -1,0 +1,55 @@
+---
+import Mark from './Mark.astro';
+const repo = 'https://github.com/mohseenjamall/shasha-player';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <Mark size={40} reflection label="Shasha" />
+      <p>Shasha is free and open source under the MIT license, built in Rust. It is young and still growing: subtitles and playlists are next.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a class="text-link" href={repo}>Source</a></li>
+      <li><a class="text-link" href={`${repo}/releases`}>Releases</a></li>
+      <li><a class="text-link" href={`${repo}/issues`}>Report a problem</a></li>
+      <li><a class="text-link" href={`${repo}/blob/main/LICENSE`}>License</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: 64px;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    max-width: 34rem;
+  }
+
+  .footer-brand p {
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-small);
+  }
+</style>

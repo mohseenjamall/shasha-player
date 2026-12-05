@@ -1,0 +1,137 @@
+---
+const releases = 'https://github.com/mohseenjamall/shasha-player/releases/latest';
+---
+
+<section class="chapter" id="get-it">
+  <div class="container">
+    <p class="chapter-label"><b>Chapter 4</b> Get it</p>
+    <div class="get-grid">
+      <div class="get-main">
+        <h2 data-reveal>Download Shasha <span data-ver>1.0.0</span></h2>
+        <p class="lede" data-reveal>Free, no account, no installer on Windows. Unzip and play.</p>
+        <div class="get-actions" data-reveal>
+          <a class="btn btn-primary" href={releases} data-download>Download<span data-os></span></a>
+          <p class="meta" data-downloads hidden><span data-downloads-n></span> downloads so far</p>
+        </div>
+        <ul class="others" data-reveal>
+          <li><a class="btn btn-secondary" href={releases} data-dl-os="windows">Windows</a></li>
+          <li><a class="btn btn-secondary" href={releases} data-dl-os="mac">macOS</a></li>
+          <li><a class="btn btn-secondary" href={releases} data-dl-os="linux">Linux</a></li>
+        </ul>
+        <p class="meta files-label">Files in the release</p>
+        <ul class="files" data-assets>
+          <li><code>shasha-windows-x64.zip</code></li>
+          <li><code>shasha-macos-arm64.tar.gz</code></li>
+          <li><code>shasha-linux-x64.tar.gz</code></li>
+        </ul>
+        <a class="text-link" href={releases} data-release-link>What changed in <span data-ver>1.0.0</span></a>
+      </div>
+
+      <dl class="systems" data-reveal>
+        <div>
+          <dt>Windows 10 and 11, 64-bit</dt>
+          <dd>Unzip and run <code>shasha.exe</code>. The first time, Windows may say it protected your PC because Shasha isn't code-signed yet: choose More info, then Run anyway.</dd>
+        </div>
+        <div>
+          <dt>macOS on Apple silicon</dt>
+          <dd>Needs GStreamer: <code>brew install gstreamer</code>. Shasha isn't signed yet, so the first time right-click it and choose Open.</dd>
+        </div>
+        <div>
+          <dt>Linux, x86-64</dt>
+          <dd>Needs GStreamer with its good, bad and libav plugins, for example <code>sudo apt install gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav</code>.</dd>
+        </div>
+        <p class="meta untested">The macOS and Linux builds are new and haven't been tried on real machines yet. Please report anything that breaks on GitHub.</p>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .get-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(280px, 5fr);
+    gap: clamp(40px, 6vw, 80px);
+    align-items: start;
+  }
+
+  .get-main {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+  }
+
+  .get-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .others {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .others .btn {
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: var(--fs-small);
+  }
+
+  .files-label {
+    margin-top: 12px;
+  }
+
+  .files {
+    width: 100%;
+    max-width: 480px;
+    margin: -8px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .files li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+    overflow-wrap: anywhere;
+  }
+
+  .systems {
+    display: grid;
+    gap: 24px;
+    margin: 0;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    background: var(--surface);
+  }
+
+  dt {
+    font-weight: 500;
+  }
+
+  dd {
+    margin: 8px 0 0;
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+  }
+
+  dd code {
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 860px) {
+    .get-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

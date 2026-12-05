@@ -2,6 +2,8 @@
 
 **Shasha** (شاشة — "screen") is a fast, clean media player for Windows, macOS and Linux.
 
+Website: https://mohseenjamall.github.io/shasha-player/
+
 ## Features
 
 - Plays video and music with hardware decoding (Media Foundation on Windows, GStreamer on macOS and Linux)

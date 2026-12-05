@@ -1,0 +1,285 @@
+---
+import { Image } from 'astro:assets';
+import narrow from '../assets/narrow.png';
+import idle from '../assets/idle.png';
+---
+
+<section class="chapter" id="what-it-does">
+  <div class="container">
+    <p class="chapter-label"><b>Chapter 1</b> What it does</p>
+    <div class="chapter-head">
+      <h2 data-reveal>Open a file, then forget the player is there</h2>
+    </div>
+
+    <article class="row" data-reveal>
+      <div class="row-text">
+        <h3>The window takes the size of the film</h3>
+        <p>
+          When a video opens, Shasha resizes its window so the picture shows one video pixel per screen pixel.
+          Anything bigger than 80% of your screen is scaled down with its shape kept, so a 4K file never spills off the edge.
+        </p>
+      </div>
+      <div class="fit" aria-label="Two measured examples of the window fitting a video">
+        <div class="fit-case">
+          <div class="fit-box fit-small"><span class="meta">640 × 360</span></div>
+          <p class="meta">640 × 360 video → 640 × 461 window</p>
+        </div>
+        <div class="fit-case">
+          <div class="fit-screen">
+            <div class="fit-box fit-big"><span class="meta">80% of the screen</span></div>
+          </div>
+          <p class="meta">3840 × 2160 video → 1356 × 864 window on a 1920 × 1080 screen</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="row" data-reveal>
+      <div class="row-text">
+        <h3>Find the exact moment</h3>
+        <p>
+          Drag the seek bar and the picture follows. Jump 1, 5 or 20 seconds, step one frame at a time, or mark A and B
+          to repeat a passage. Faster doubles the speed and slower halves it, down to 1/16×.
+        </p>
+        <ul class="keys-inline">
+          <li><kbd>Shift</kbd> <kbd>←</kbd> <span class="meta">1 s</span></li>
+          <li><kbd>←</kbd> <span class="meta">5 s</span></li>
+          <li><kbd>Ctrl</kbd> <kbd>←</kbd> <span class="meta">20 s</span></li>
+          <li><kbd>.</kbd> <span class="meta">next frame</span></li>
+        </ul>
+      </div>
+      <div class="seek" aria-label="The seek bar with an A-B repeat between 1:12 and 1:38">
+        <div class="seek-time meta"><span>1:24 / 3:05</span><span>A-B repeat 1:12 → 1:38</span></div>
+        <div class="seek-track">
+          <div class="seek-ab"></div>
+          <div class="seek-fill"></div>
+          <div class="seek-mark seek-a"></div>
+          <div class="seek-mark seek-b"></div>
+          <div class="seek-thumb"></div>
+        </div>
+        <div class="seek-scale meta"><span>0:00</span><span>A</span><span>B</span><span>3:05</span></div>
+      </div>
+    </article>
+
+    <article class="row" data-reveal>
+      <div class="row-text">
+        <h3>Fits a small window</h3>
+        <p>
+          Shrink the window and the control bar keeps what matters. Every button stays from 520 pixels wide; below that you
+          still have play, stop, the time, sound and fullscreen, and everything else lives in the menus and on the keys.
+        </p>
+      </div>
+      <figure class="shot shot-narrow">
+        <Image src={narrow} widths={[480]} alt="Shasha at 480 by 420 pixels: the start screen with the amber bars, and a short control bar with play, stop, time, sound and fullscreen." />
+        <figcaption class="meta">480 × 420</figcaption>
+      </figure>
+    </article>
+
+    <article class="row" data-reveal>
+      <div class="row-text">
+        <h3>Picks up where you left off</h3>
+        <ul class="plain">
+          <li>Reopen a file and it resumes where you stopped</li>
+          <li>Recent files and favorites that remember the exact moment</li>
+          <li>Plays the next file in the folder when one ends, if you want</li>
+          <li>Always on top, fullscreen with controls that hide when the mouse rests</li>
+          <li>Saves the picture on screen as a PNG</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <Image src={idle} widths={[640, 960]} sizes="(max-width: 900px) 100vw, 560px" alt="The Shasha start screen: amber bars above the name, a hint to drop a file or press Ctrl+O, and an Open file button." />
+        <figcaption class="meta">The start screen: drop a file or press Ctrl+O</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+    padding-block: 48px;
+    border-top: 1px solid var(--line);
+  }
+
+  .row-text {
+    display: grid;
+    gap: 16px;
+    max-width: 32rem;
+  }
+
+  .row-text p,
+  .plain {
+    color: var(--ink-2);
+  }
+
+  .plain {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .plain li::marker {
+    color: var(--accent);
+  }
+
+  .keys-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .keys-inline li {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .keys-inline .meta {
+    margin-left: 4px;
+  }
+
+  /* Fit diagram: boxes drawn to scale of the measured windows. */
+  .fit {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 24px;
+    align-items: end;
+  }
+
+  .fit-case {
+    display: grid;
+    gap: 12px;
+  }
+
+  .fit-screen {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    border: 1px dashed var(--line-strong);
+    border-radius: 8px;
+  }
+
+  .fit-box {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: linear-gradient(180deg, #1d1b22, #141317);
+  }
+
+  .fit-small {
+    aspect-ratio: 640 / 461;
+  }
+
+  .fit-big {
+    width: 70.6%; /* 1356 of 1920 */
+    aspect-ratio: 1356 / 864;
+    border-color: rgb(255 168 62 / 0.5);
+  }
+
+  /* Seek bar, drawn like the app's: grey track, amber progress, white A and B marks. */
+  .seek {
+    display: grid;
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    background: var(--surface);
+  }
+
+  .seek-time,
+  .seek-scale {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .seek-track {
+    position: relative;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--track);
+  }
+
+  .seek-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 45.4%; /* 1:24 of 3:05 */
+    border-radius: 3px;
+    background: var(--accent);
+  }
+
+  .seek-ab {
+    position: absolute;
+    inset: 0 auto 0 38.9%; /* 1:12 */
+    width: 14.1%; /* to 1:38 */
+    background: rgb(255 255 255 / 0.24);
+  }
+
+  .seek-mark {
+    position: absolute;
+    top: -6px;
+    width: 2px;
+    height: 18px;
+    background: #fff;
+  }
+
+  .seek-a {
+    left: 38.9%;
+  }
+
+  .seek-b {
+    left: 53%;
+  }
+
+  .seek-thumb {
+    position: absolute;
+    top: 50%;
+    left: 45.4%;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translate(-50%, -50%);
+  }
+
+  .seek-scale span:nth-child(2) {
+    margin-left: 30%;
+  }
+
+  .seek-scale span:nth-child(3) {
+    margin-right: 42%;
+  }
+
+  .shot {
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .shot :global(img) {
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+  }
+
+  .shot-narrow {
+    justify-items: start;
+    max-width: 480px;
+  }
+
+  @media (max-width: 860px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+
+    .fit {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

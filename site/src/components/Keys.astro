@@ -1,0 +1,123 @@
+---
+// The same list as Help → Keyboard shortcuts in the app (src/view.rs keys_window).
+const groups = [
+  {
+    name: 'Play',
+    keys: [
+      [['Space'], 'Play or pause, or click the video'],
+      [['S'], 'Stop'],
+      [['L'], 'Repeat the file'],
+      [['M'], 'Mute'],
+      [['↑'], 'Volume up 5%'],
+      [['↓'], 'Volume down 5%'],
+    ],
+  },
+  {
+    name: 'Move',
+    keys: [
+      [['←'], 'Back 5 seconds'],
+      [['→'], 'Forward 5 seconds'],
+      [['Shift', '←'], 'Back 1 second'],
+      [['Ctrl', '←'], 'Back 20 seconds'],
+      [[','], 'Previous frame'],
+      [['.'], 'Next frame'],
+    ],
+  },
+  {
+    name: 'Speed and files',
+    keys: [
+      [[']'], 'Double the speed'],
+      [['['], 'Halve the speed'],
+      [['Backspace'], 'Normal speed'],
+      [['PgDn'], 'Next file in the folder'],
+      [['Ctrl', 'O'], 'Open a file'],
+      [['Alt', 'I'], 'Save the picture'],
+    ],
+  },
+  {
+    name: 'Window',
+    keys: [
+      [['F'], 'Fullscreen, or double-click'],
+      [['Esc'], 'Leave fullscreen'],
+      [['Ctrl', 'T'], 'Always on top'],
+    ],
+  },
+];
+---
+
+<section class="chapter" id="keys">
+  <div class="container">
+    <p class="chapter-label"><b>Chapter 3</b> Keys</p>
+    <div class="chapter-head">
+      <h2 data-reveal>Everything is one key away</h2>
+      <p class="lede" data-reveal>The same list lives in the app under Help, so you never have to come back here for it.</p>
+    </div>
+
+    <div class="key-groups">
+      {groups.map((g) => (
+        <div class="key-group" data-reveal>
+          <h3 class="meta">{g.name}</h3>
+          <dl>
+            {g.keys.map(([combo, what]) => (
+              <div class="key-row">
+                <dt>{combo.map((k, i) => <>{i > 0 && <span class="plus" aria-hidden="true">+</span>}<kbd>{k}</kbd></>)}</dt>
+                <dd>{what}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .key-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .key-group {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    background: var(--surface);
+  }
+
+  .key-group h3 {
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+
+  dl {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .key-row {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 12px;
+    align-items: center;
+    min-height: 32px;
+  }
+
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+  }
+
+  .plus {
+    color: var(--ink-3);
+    font-size: var(--fs-meta);
+  }
+</style>

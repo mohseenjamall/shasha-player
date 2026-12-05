@@ -1,0 +1,258 @@
+/* Shasha site. Colours are the app's own (src/view.rs): near-black room, panel grey, projector amber. */
+:root {
+  --bg: #0a0a0c;          /* app video background */
+  --surface: #16161b;     /* app control bar */
+  --raised: #1c1c22;      /* app dialogs */
+  --raised-2: #282830;    /* app fields */
+  --hover: #2d2d36;       /* app button hover */
+  --track: #373740;       /* app seek track */
+  --ink: #e1e1e6;         /* primary text */
+  --ink-2: #b4b4bc;       /* secondary text */
+  --ink-3: #8c8c96;       /* muted: meta and captions, the app's dim text */
+  --line: rgb(225 225 230 / 0.08);
+  --line-strong: rgb(225 225 230 / 0.14);
+  --accent: #ffa83e;      /* the app's amber */
+  --on-accent: #16120c;
+
+  --font-ui: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-ar: 'Noto Kufi Arabic Variable', sans-serif;
+
+  --fs-hero: clamp(2.5rem, 1.4rem + 4.6vw, 4.5rem);
+  --fs-h2: clamp(1.9rem, 1.3rem + 2.4vw, 3rem);
+  --fs-h3: 1.375rem;
+  --fs-lede: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-meta: 0.75rem;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --r-key: 6px;
+  --r-control: 10px;
+  --r-card: 14px;
+  --r-window: 16px;
+  --page-x: clamp(20px, 4vw, 32px);
+  --timeline-h: 40px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  padding-bottom: var(--timeline-h);
+  font-size: var(--fs-body);
+  font-weight: 400;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--fs-hero);
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+.container {
+  width: min(1200px, 100%);
+  margin-inline: auto;
+  padding-inline: var(--page-x);
+}
+
+.lede {
+  max-width: 36rem;
+  color: var(--ink-2);
+  font-size: var(--fs-lede);
+  line-height: 1.55;
+}
+
+.meta,
+code,
+kbd {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.meta {
+  color: var(--ink-3);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.01em;
+}
+
+/* Chapters: every section opens like a chapter marker on the seek bar. */
+.chapter {
+  padding-block: clamp(80px, 10vw, 128px);
+  border-top: 1px solid var(--line);
+}
+
+.chapter-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+}
+
+.chapter-label b {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.chapter-head {
+  display: grid;
+  gap: 20px;
+  max-width: 44rem;
+  margin-bottom: 48px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  font: 500 var(--fs-body) / 1 var(--font-ui);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 120ms var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+
+.btn-primary:hover {
+  background: #ffb75c;
+}
+
+.btn-secondary {
+  background: var(--raised);
+  border-color: var(--line-strong);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.btn-secondary:hover {
+  background: var(--hover);
+}
+
+.text-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms var(--ease);
+}
+
+.text-link:hover {
+  text-decoration-color: var(--accent);
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--r-key);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: var(--fs-meta);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Reveal on scroll: a short rise, only when the visitor allows motion and scripts ran. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 480ms var(--ease), transform 480ms var(--ease);
+  }
+
+  html.js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
