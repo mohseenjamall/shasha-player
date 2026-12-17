@@ -96,7 +96,8 @@ const releases = 'https://github.com/mohseenjamall/shasha-player/releases/latest
     border-top: 1px solid var(--line);
   }
 
-  .files li {
+  /* Rows are rebuilt from the live release by script, so they need unscoped styles. */
+  .files :global(li) {
     padding: 8px 0;
     border-bottom: 1px solid var(--line);
     color: var(--ink-2);
